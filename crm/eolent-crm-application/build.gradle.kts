@@ -8,4 +8,6 @@ dependencies {
     api(libs.eolent.kernel)
     // The principal directory (who holds a role, how to reach a person) is used only through the identity contracts (hub ADR 0009).
     api(libs.eolent.identity.contracts)
+    // Parties is used only through its contracts (hub ADR 0009).
+    api(libs.eolent.parties.contracts)
 }

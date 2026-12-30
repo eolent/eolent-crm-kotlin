@@ -3,6 +3,8 @@
 # The release of the Eolent kernel this module builds on (one 0.2.x of CRM needs a 0.2 kernel). The nightly workflow
 # builds against the kernel's main instead (-Peolent.kernel=<version of a local build>).
 eolent-kernel = "0.2.0-alpha.19"
+# The Parties release this builds on: the CRM takes people and companies from it through its contracts only (hub ADR 0009).
+eolent-parties = "0.2.0-alpha.19"
 kotlin = "2.5.0"
 spring-boot = "4.2.1"
 spotless = "8.12.0"
@@ -26,6 +28,8 @@ eolent-jobs = { module = "com.eolentislabs.eolent:eolent-jobs", version.ref = "e
 eolent-settings = { module = "com.eolentislabs.eolent:eolent-settings", version.ref = "eolent-kernel" }
 eolent-audit = { module = "com.eolentislabs.eolent:eolent-audit", version.ref = "eolent-kernel" }
 eolent-localization = { module = "com.eolentislabs.eolent:eolent-localization", version.ref = "eolent-kernel" }
+eolent-parties = { module = "com.eolentislabs.eolent:eolent-parties", version.ref = "eolent-parties" }
+eolent-parties-contracts = { module = "com.eolentislabs.eolent:eolent-parties-contracts", version.ref = "eolent-parties" }
 json-schema-validator = { module = "com.networknt:json-schema-validator", version.ref = "json-schema-validator" }
 spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
