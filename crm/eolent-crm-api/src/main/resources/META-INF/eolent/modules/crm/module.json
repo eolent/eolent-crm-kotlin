@@ -1,0 +1,1624 @@
+{
+  "manifestVersion": "0.2",
+  "name": "crm",
+  "version": "0.2.0-alpha.19",
+  "displayName": "CRM",
+  "description": "Leads, the lifecycle of people and companies, opportunities, activities and e-mail on top of Parties: a CRM that other modules and the customer's own product can feed (PRD docs/prd/crm.md in the hub).",
+  "dependencies": [
+    {
+      "name": "identity",
+      "versionRange": ">=0.2.0-alpha.1 <0.3.0"
+    },
+    {
+      "name": "parties",
+      "versionRange": ">=0.2.0-alpha.19 <0.3.0"
+    },
+    {
+      "name": "settings",
+      "versionRange": ">=0.2.0-alpha.1 <0.3.0"
+    },
+    {
+      "name": "files",
+      "versionRange": ">=0.2.0-alpha.13 <0.3.0"
+    },
+    {
+      "name": "jobs",
+      "versionRange": ">=0.2.0-alpha.1 <0.3.0"
+    },
+    {
+      "name": "mail",
+      "versionRange": ">=0.2.0-alpha.1 <0.3.0",
+      "optional": true
+    }
+  ],
+  "permissions": [
+    {
+      "name": "Crm.Leads",
+      "displayName": "Leads"
+    },
+    {
+      "name": "Crm.Leads.Read",
+      "displayName": "Read leads",
+      "parent": "Crm.Leads"
+    },
+    {
+      "name": "Crm.Leads.Create",
+      "displayName": "Create leads",
+      "parent": "Crm.Leads"
+    },
+    {
+      "name": "Crm.Leads.Update",
+      "displayName": "Change leads",
+      "parent": "Crm.Leads"
+    },
+    {
+      "name": "Crm.Leads.Convert",
+      "displayName": "Convert leads",
+      "parent": "Crm.Leads"
+    },
+    {
+      "name": "Crm.Leads.Merge",
+      "displayName": "Merge leads",
+      "parent": "Crm.Leads"
+    },
+    {
+      "name": "Crm.Leads.Import",
+      "displayName": "Import leads",
+      "parent": "Crm.Leads"
+    },
+    {
+      "name": "Crm.Leads.Capture",
+      "displayName": "Capture leads through the signed endpoint",
+      "parent": "Crm.Leads"
+    },
+    {
+      "name": "Crm.Profiles",
+      "displayName": "Profiles"
+    },
+    {
+      "name": "Crm.Profiles.Read",
+      "displayName": "Read profiles",
+      "parent": "Crm.Profiles"
+    },
+    {
+      "name": "Crm.Profiles.Update",
+      "displayName": "Change profiles",
+      "parent": "Crm.Profiles"
+    },
+    {
+      "name": "Crm.Activities",
+      "displayName": "Activities"
+    },
+    {
+      "name": "Crm.Activities.Read",
+      "displayName": "Read activities",
+      "parent": "Crm.Activities"
+    },
+    {
+      "name": "Crm.Activities.Create",
+      "displayName": "Create activities",
+      "parent": "Crm.Activities"
+    },
+    {
+      "name": "Crm.Activities.Update",
+      "displayName": "Change activities",
+      "parent": "Crm.Activities"
+    },
+    {
+      "name": "Crm.Activities.Delete",
+      "displayName": "Delete any activity",
+      "parent": "Crm.Activities"
+    },
+    {
+      "name": "Crm.Opportunities",
+      "displayName": "Opportunities"
+    },
+    {
+      "name": "Crm.Opportunities.Read",
+      "displayName": "Read opportunities",
+      "parent": "Crm.Opportunities"
+    },
+    {
+      "name": "Crm.Opportunities.Create",
+      "displayName": "Create opportunities",
+      "parent": "Crm.Opportunities"
+    },
+    {
+      "name": "Crm.Opportunities.Update",
+      "displayName": "Change opportunities",
+      "parent": "Crm.Opportunities"
+    },
+    {
+      "name": "Crm.Opportunities.Reopen",
+      "displayName": "Reopen closed opportunities",
+      "parent": "Crm.Opportunities"
+    },
+    {
+      "name": "Crm.Pipelines",
+      "displayName": "Pipelines"
+    },
+    {
+      "name": "Crm.Pipelines.Manage",
+      "displayName": "Manage pipelines and stages",
+      "parent": "Crm.Pipelines"
+    },
+    {
+      "name": "Crm.Options",
+      "displayName": "Option lists"
+    },
+    {
+      "name": "Crm.Options.Manage",
+      "displayName": "Manage the option lists",
+      "parent": "Crm.Options"
+    },
+    {
+      "name": "Crm.Email",
+      "displayName": "E-mail"
+    },
+    {
+      "name": "Crm.Email.Send",
+      "displayName": "Send messages",
+      "parent": "Crm.Email"
+    },
+    {
+      "name": "Crm.Email.Read",
+      "displayName": "Read logged messages",
+      "parent": "Crm.Email"
+    },
+    {
+      "name": "Crm.Email.Templates",
+      "displayName": "E-mail templates",
+      "parent": "Crm.Email"
+    },
+    {
+      "name": "Crm.Email.Templates.Manage",
+      "displayName": "Manage e-mail templates",
+      "parent": "Crm.Email.Templates"
+    },
+    {
+      "name": "Crm.Mailboxes",
+      "displayName": "Mailboxes"
+    },
+    {
+      "name": "Crm.Mailboxes.Manage",
+      "displayName": "Manage mailboxes and the logging address",
+      "parent": "Crm.Mailboxes"
+    },
+    {
+      "name": "Crm.Mailboxes.Poll",
+      "displayName": "Start the mailbox read",
+      "parent": "Crm.Mailboxes"
+    },
+    {
+      "name": "Crm.Signals",
+      "displayName": "Signals"
+    },
+    {
+      "name": "Crm.Signals.Record",
+      "displayName": "Record signals",
+      "parent": "Crm.Signals"
+    },
+    {
+      "name": "Crm.Signals.Read",
+      "displayName": "Read signal data",
+      "parent": "Crm.Signals"
+    },
+    {
+      "name": "Crm.Rules",
+      "displayName": "Rules"
+    },
+    {
+      "name": "Crm.Rules.Manage",
+      "displayName": "Manage rules",
+      "parent": "Crm.Rules"
+    },
+    {
+      "name": "Crm.Consent",
+      "displayName": "Consent"
+    },
+    {
+      "name": "Crm.Consent.Read",
+      "displayName": "Read consent records and the suppression list",
+      "parent": "Crm.Consent"
+    },
+    {
+      "name": "Crm.Consent.Manage",
+      "displayName": "Manage consent and the suppression list",
+      "parent": "Crm.Consent"
+    },
+    {
+      "name": "Crm.Reports",
+      "displayName": "Reports"
+    },
+    {
+      "name": "Crm.Reports.Read",
+      "displayName": "Read reports",
+      "parent": "Crm.Reports"
+    },
+    {
+      "name": "Crm.Erase",
+      "displayName": "Erase personal data"
+    },
+    {
+      "name": "Crm.Reminders",
+      "displayName": "Reminders"
+    },
+    {
+      "name": "Crm.Reminders.Run",
+      "displayName": "Start the reminder run",
+      "parent": "Crm.Reminders"
+    },
+    {
+      "name": "Crm.Mail",
+      "displayName": "Mail logging"
+    },
+    {
+      "name": "Crm.Mail.Retention",
+      "displayName": "Retention of unreviewed mail",
+      "parent": "Crm.Mail"
+    },
+    {
+      "name": "Crm.Mail.Retention.Run",
+      "displayName": "Start the retention run",
+      "parent": "Crm.Mail.Retention"
+    },
+    {
+      "name": "Crm.Mail.MoveBodies",
+      "displayName": "Start the move of mail bodies into files",
+      "parent": "Crm.Mail"
+    },
+    {
+      "name": "Crm.Scores",
+      "displayName": "Scores"
+    },
+    {
+      "name": "Crm.Scores.Expire",
+      "displayName": "Expiry of decayed points",
+      "parent": "Crm.Scores"
+    },
+    {
+      "name": "Crm.Scores.Expire.Run",
+      "displayName": "Start the score expiry run",
+      "parent": "Crm.Scores.Expire"
+    },
+    {
+      "name": "Crm.Nurture",
+      "displayName": "Nurture steps"
+    },
+    {
+      "name": "Crm.Nurture.Send",
+      "displayName": "Send due nurture steps",
+      "parent": "Crm.Nurture"
+    },
+    {
+      "name": "Crm.Nurture.Send.Run",
+      "displayName": "Start the nurture send run",
+      "parent": "Crm.Nurture.Send"
+    }
+  ],
+  "settings": [
+    {
+      "name": "Crm.Stale.Days",
+      "displayName": "Days without activity before a deal is stale",
+      "description": "An open opportunity with no activity for this many days appears in the stale deals report (default 14).",
+      "valueType": "integer",
+      "default": 14,
+      "scope": "tenant"
+    },
+    {
+      "name": "Crm.Mail.UnmatchedRetentionDays",
+      "displayName": "Days an unmatched inbound message waits for review",
+      "description": "After this many days a message that matched no lead or person, and was not linked, is erased with its addresses.",
+      "valueType": "integer",
+      "default": 30,
+      "scope": "tenant"
+    },
+    {
+      "name": "Crm.Mail.InboundSecret",
+      "displayName": "Secret of the inbound mail endpoint",
+      "description": "The secret the mail provider's inbound parse presents (HTTP Basic password, or the signing secret).",
+      "valueType": "secret",
+      "scope": "tenant"
+    },
+    {
+      "name": "Crm.Suppression.HashKey",
+      "displayName": "Key of the erased suppression entries",
+      "description": "The key of the hash that keeps an erased lead's address suppressed without storing it. Set it before the first erasure and keep it: a change makes earlier entries stop matching. When empty, a key derived from the tenant is used.",
+      "valueType": "secret",
+      "scope": "tenant"
+    },
+    {
+      "name": "Crm.Signals.CreateLeadForUnknown",
+      "displayName": "Create a lead for an unknown signal address",
+      "description": "A signal about an e-mail address that matches no lead or person creates a lead (source product) when on, and is refused when off.",
+      "valueType": "boolean",
+      "default": true,
+      "scope": "tenant"
+    },
+    {
+      "name": "Crm.Unsubscribe.BaseUrl",
+      "displayName": "Public address for unsubscribe links",
+      "description": "The public address of the application, such as https://crm.example.com. Messages that are not one-to-one (nurture steps) carry an unsubscribe link that starts with it; without it none is sent.",
+      "valueType": "string",
+      "scope": "tenant"
+    },
+    {
+      "name": "Crm.Capture.Secret",
+      "displayName": "Secret of the lead capture endpoint",
+      "description": "The secret a website or form tool presents (HTTP Basic password, or the signing secret) when it creates a lead through /hooks/crm/capture/{registration}.",
+      "valueType": "secret",
+      "scope": "tenant"
+    }
+  ],
+  "entities": [
+    {
+      "name": "Lead",
+      "description": "A person, and as text a company, that the team does not yet know well.",
+      "tenancy": "tenantScoped",
+      "auditing": true,
+      "sensitiveProperties": [
+        "name",
+        "email",
+        "phone",
+        "note",
+        "companyName"
+      ]
+    },
+    {
+      "name": "Option",
+      "description": "A value of one of the five lists a tenant keeps.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    },
+    {
+      "name": "Pipeline",
+      "description": "A sequence of stages that opportunities move through.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    },
+    {
+      "name": "PipelineStage",
+      "description": "A stage of a pipeline: a name, a kind and a default probability.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    },
+    {
+      "name": "Opportunity",
+      "description": "A deal with a company and/or a person, in a stage of a pipeline.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    },
+    {
+      "name": "Activity",
+      "description": "A call, meeting, task, note or logged e-mail linked to records.",
+      "tenancy": "tenantScoped",
+      "auditing": true,
+      "sensitiveProperties": [
+        "subject",
+        "body",
+        "location"
+      ]
+    },
+    {
+      "name": "EmailTemplate",
+      "description": "A template with merge fields.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    },
+    {
+      "name": "Mailbox",
+      "description": "A mailbox the module reads over IMAP to log mail; the password is a secret of the record and is never read back, audited or published.",
+      "tenancy": "tenantScoped",
+      "auditing": true,
+      "sensitiveProperties": [
+        "protectedPassword"
+      ]
+    },
+    {
+      "name": "EmailMessage",
+      "description": "A logged message; its addresses, subject and body are never audited.",
+      "tenancy": "tenantScoped",
+      "auditing": true,
+      "sensitiveProperties": [
+        "subject",
+        "body"
+      ]
+    },
+    {
+      "name": "Signal",
+      "description": "A fact the customer's product recorded about a lead, person or company; written once.",
+      "tenancy": "tenantScoped",
+      "auditing": false
+    },
+    {
+      "name": "Rule",
+      "description": "A rule a tenant administrator keeps: scoring, assignment or stage.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    },
+    {
+      "name": "ScoreEntry",
+      "description": "Points a rule added to a lead or party; written once.",
+      "tenancy": "tenantScoped",
+      "auditing": false
+    },
+    {
+      "name": "ConsentRecord",
+      "description": "Consent or another lawful basis for an address and purpose.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    },
+    {
+      "name": "Suppression",
+      "description": "An address that must not receive messages that are not one-to-one.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    },
+    {
+      "name": "NurtureStep",
+      "description": "One message a nurture rule will send, or sent, to one recipient.",
+      "tenancy": "tenantScoped",
+      "auditing": false
+    },
+    {
+      "name": "CrmProfile",
+      "description": "The CRM's facts about a Parties person or company: owner and lifecycle stage.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    },
+    {
+      "name": "Tag",
+      "description": "A tag on a lead, an opportunity, a person or a company.",
+      "tenancy": "tenantScoped",
+      "auditing": true
+    }
+  ],
+  "events": [
+    {
+      "name": "crm.lead.created",
+      "direction": "publishes",
+      "entity": "Lead",
+      "description": "A lead was created."
+    },
+    {
+      "name": "crm.lead.updated",
+      "direction": "publishes",
+      "entity": "Lead",
+      "description": "The facts or the owner of a lead were changed."
+    },
+    {
+      "name": "crm.lead.status-changed",
+      "direction": "publishes",
+      "entity": "Lead",
+      "description": "A lead moved to another status."
+    },
+    {
+      "name": "crm.lead.merged",
+      "direction": "publishes",
+      "entity": "Lead",
+      "description": "A lead was merged into another; the data carries the ids of the surviving and the merged lead."
+    },
+    {
+      "name": "crm.lead.converted",
+      "direction": "publishes",
+      "entity": "Lead",
+      "description": "A lead was converted; the data carries the ids of the person, company and opportunity."
+    },
+    {
+      "name": "crm.lead.assigned",
+      "direction": "publishes",
+      "entity": "Lead",
+      "description": "A rule or a module gave a lead an owner."
+    },
+    {
+      "name": "crm.signal.recorded",
+      "direction": "publishes",
+      "entity": "Signal",
+      "description": "A signal was recorded; the data carries ids and the kind, never the signal's data."
+    },
+    {
+      "name": "crm.opportunity.created",
+      "direction": "publishes",
+      "entity": "Opportunity",
+      "description": "An opportunity was created."
+    },
+    {
+      "name": "crm.opportunity.updated",
+      "direction": "publishes",
+      "entity": "Opportunity",
+      "description": "The facts, contacts or documents of an opportunity were changed."
+    },
+    {
+      "name": "crm.opportunity.stage-changed",
+      "direction": "publishes",
+      "entity": "Opportunity",
+      "description": "An opportunity moved to another stage."
+    },
+    {
+      "name": "crm.activity.created",
+      "direction": "publishes",
+      "entity": "Activity",
+      "description": "An activity was created."
+    },
+    {
+      "name": "crm.activity.updated",
+      "direction": "publishes",
+      "entity": "Activity",
+      "description": "An activity was changed, linked again, done or opened again."
+    },
+    {
+      "name": "crm.activity.deleted",
+      "direction": "publishes",
+      "entity": "Activity",
+      "description": "An activity was deleted."
+    },
+    {
+      "name": "crm.email.sent",
+      "direction": "publishes",
+      "entity": "EmailMessage",
+      "description": "An e-mail was queued from the CRM (ids only)."
+    },
+    {
+      "name": "crm.email.received",
+      "direction": "publishes",
+      "entity": "EmailMessage",
+      "description": "An inbound e-mail was logged or put on the review list (ids and counts only)."
+    },
+    {
+      "name": "crm.mailbox.failed",
+      "direction": "publishes",
+      "entity": "Mailbox",
+      "description": "A mailbox failed five runs in a row and was marked failed; the data carries the mailbox id only."
+    },
+    {
+      "name": "crm.lead.erased",
+      "direction": "publishes",
+      "entity": "Lead",
+      "description": "A lead was erased on a data-protection request; the data carries the id only."
+    },
+    {
+      "name": "crm.opportunity.erased",
+      "direction": "publishes",
+      "entity": "Opportunity",
+      "description": "An opportunity was erased on a data-protection request; the data carries the id only."
+    },
+    {
+      "name": "crm.party.erased",
+      "direction": "publishes",
+      "description": "What the module kept about an erased Parties person or company was erased; the data carries the party id only.",
+      "entity": "Signal"
+    },
+    {
+      "name": "parties.person.erased",
+      "direction": "subscribes",
+      "description": "Consumed by this module, which erases the signal data and the logged-mail rows of the person."
+    },
+    {
+      "name": "parties.company.erased",
+      "direction": "subscribes",
+      "description": "Consumed by this module, which erases the signal data of the company."
+    },
+    {
+      "name": "crm.profile.owner-changed",
+      "direction": "publishes",
+      "entity": "CrmProfile",
+      "description": "A party's owner changed; the data carries ids only."
+    },
+    {
+      "name": "crm.profile.stage-changed",
+      "direction": "publishes",
+      "entity": "CrmProfile",
+      "description": "A party's lifecycle stage changed; the data names the rule and the signal that caused it, when they did."
+    }
+  ],
+  "jobs": [
+    {
+      "name": "Crm.Reminders.Run",
+      "displayName": "Remind the owners of due tasks",
+      "schedule": {
+        "cron": "*/15 * * * *",
+        "timeZone": "UTC"
+      },
+      "tenancy": "perTenant",
+      "timeout": "PT10M",
+      "retry": {
+        "maxAttempts": 3,
+        "backoff": "PT1M"
+      },
+      "missedRuns": "runOnce",
+      "runPermission": "Crm.Reminders.Run"
+    },
+    {
+      "name": "Crm.Mailboxes.Poll",
+      "displayName": "Read the registered mailboxes",
+      "schedule": {
+        "cron": "*/5 * * * *",
+        "timeZone": "UTC"
+      },
+      "tenancy": "perTenant",
+      "timeout": "PT10M",
+      "retry": {
+        "maxAttempts": 3,
+        "backoff": "PT1M"
+      },
+      "missedRuns": "runOnce",
+      "runPermission": "Crm.Mailboxes.Poll"
+    },
+    {
+      "name": "Crm.Mail.Retention.Run",
+      "displayName": "Erase unreviewed mail past its retention",
+      "schedule": {
+        "cron": "17 3 * * *",
+        "timeZone": "UTC"
+      },
+      "tenancy": "perTenant",
+      "timeout": "PT10M",
+      "retry": {
+        "maxAttempts": 3,
+        "backoff": "PT1M"
+      },
+      "missedRuns": "runOnce",
+      "runPermission": "Crm.Mail.Retention.Run"
+    },
+    {
+      "name": "Crm.Mail.MoveBodies",
+      "displayName": "Move the bodies of logged mail into files",
+      "schedule": {
+        "cron": "29 3 * * *",
+        "timeZone": "UTC"
+      },
+      "tenancy": "perTenant",
+      "timeout": "PT10M",
+      "retry": {
+        "maxAttempts": 3,
+        "backoff": "PT1M"
+      },
+      "missedRuns": "runOnce",
+      "runPermission": "Crm.Mail.MoveBodies"
+    },
+    {
+      "name": "Crm.Scores.Expire.Run",
+      "displayName": "Recompute scores whose points decayed",
+      "schedule": {
+        "cron": "41 3 * * *",
+        "timeZone": "UTC"
+      },
+      "tenancy": "perTenant",
+      "timeout": "PT10M",
+      "retry": {
+        "maxAttempts": 3,
+        "backoff": "PT1M"
+      },
+      "missedRuns": "runOnce",
+      "runPermission": "Crm.Scores.Expire.Run"
+    },
+    {
+      "name": "Crm.Nurture.Send.Run",
+      "displayName": "Send the due nurture steps",
+      "schedule": {
+        "cron": "*/15 * * * *",
+        "timeZone": "UTC"
+      },
+      "tenancy": "perTenant",
+      "timeout": "PT10M",
+      "retry": {
+        "maxAttempts": 3,
+        "backoff": "PT1M"
+      },
+      "missedRuns": "runOnce",
+      "runPermission": "Crm.Nurture.Send.Run"
+    }
+  ],
+  "errors": [
+    {
+      "code": "Crm.Leads.Duplicate",
+      "status": 409,
+      "description": "An open lead has this e-mail address.",
+      "arguments": [
+        "existingId"
+      ]
+    },
+    {
+      "code": "Crm.Leads.StatusInvalid",
+      "status": 422,
+      "description": "The lead cannot move to that status.",
+      "arguments": [
+        "from",
+        "to"
+      ]
+    },
+    {
+      "code": "Crm.Leads.Final",
+      "status": 409,
+      "description": "The lead is converted or merged and never changes."
+    },
+    {
+      "code": "Crm.Options.Unknown",
+      "status": 400,
+      "description": "The value is not an active value of the list.",
+      "arguments": [
+        "kind"
+      ]
+    },
+    {
+      "code": "Crm.Options.CodeTaken",
+      "status": 409,
+      "description": "The code is already used in the list.",
+      "arguments": [
+        "code"
+      ]
+    },
+    {
+      "code": "Crm.Owner.Invalid",
+      "status": 400,
+      "description": "The owner is not an active user."
+    },
+    {
+      "code": "Crm.Request.Conflict",
+      "status": 409,
+      "description": "Someone else changed the same data at the same moment; repeat the request."
+    },
+    {
+      "code": "Crm.Opportunities.PartyInvalid",
+      "status": 400,
+      "description": "A company or person is not an active record of Parties."
+    },
+    {
+      "code": "Crm.Opportunities.StageInvalid",
+      "status": 422,
+      "description": "The stage is not an open stage of the pipeline, or not another stage of the opportunity's pipeline."
+    },
+    {
+      "code": "Crm.Opportunities.ReopenForbidden",
+      "status": 403,
+      "description": "Leaving a won or lost stage needs the permission to reopen."
+    },
+    {
+      "code": "Crm.Opportunities.Closed",
+      "status": 409,
+      "description": "A closed opportunity's probability does not change."
+    },
+    {
+      "code": "Crm.Pipelines.NameTaken",
+      "status": 409,
+      "description": "The pipeline name is taken.",
+      "arguments": [
+        "name"
+      ]
+    },
+    {
+      "code": "Crm.Pipelines.Kinds",
+      "status": 422,
+      "description": "A pipeline needs a stage of each kind: open, won and lost."
+    },
+    {
+      "code": "Crm.Stages.NameTaken",
+      "status": 409,
+      "description": "The stage name is taken in the pipeline.",
+      "arguments": [
+        "name"
+      ]
+    },
+    {
+      "code": "Crm.Stages.InUse",
+      "status": 409,
+      "description": "Opportunities are in the stage, so its kind cannot change."
+    },
+    {
+      "code": "Crm.Activities.NotATask",
+      "status": 422,
+      "description": "Only a task can be marked done."
+    },
+    {
+      "code": "Crm.Activities.EmailLocked",
+      "status": 409,
+      "description": "A logged e-mail is not changed or deleted by hand."
+    },
+    {
+      "code": "Crm.Activities.ModuleEntryLocked",
+      "status": 409,
+      "description": "A timeline entry another module wrote is not changed, re-linked or deleted by hand."
+    },
+    {
+      "code": "Crm.Activities.DeleteForbidden",
+      "status": 403,
+      "description": "Deleting this activity needs the permission, or being the owner of a task or note."
+    },
+    {
+      "code": "Crm.Activities.RecordInvalid",
+      "status": 400,
+      "description": "A record the activity is linked to, or an attendee, does not exist."
+    },
+    {
+      "code": "Crm.Email.TemplateNameTaken",
+      "status": 409,
+      "description": "A template of this name exists in this language.",
+      "arguments": [
+        "name"
+      ]
+    },
+    {
+      "code": "Crm.Email.FieldInvalid",
+      "status": 400,
+      "description": "A merge field is not in the fixed set, or has no value for the recipient."
+    },
+    {
+      "code": "Crm.Email.RecipientNoAddress",
+      "status": 400,
+      "description": "A recipient has no e-mail address."
+    },
+    {
+      "code": "Crm.Email.Unavailable",
+      "status": 409,
+      "description": "The mail module is not installed, so nothing can be sent."
+    },
+    {
+      "code": "Crm.Email.NotPending",
+      "status": 409,
+      "description": "The message is not waiting for review."
+    },
+    {
+      "code": "Crm.Mail.Processing",
+      "status": 409,
+      "description": "The first delivery of this message is still being processed; retry later."
+    },
+    {
+      "code": "Crm.Signals.UnknownSubject",
+      "status": 422,
+      "description": "The signal is about an address that matches no lead or person, and the tenant setting Crm.Signals.CreateLeadForUnknown is off."
+    },
+    {
+      "code": "Crm.Rules.NameTaken",
+      "status": 409,
+      "description": "Another rule has this name."
+    },
+    {
+      "code": "Crm.Capture.Processing",
+      "status": 409,
+      "description": "The first delivery of this submission is still being processed; retry later."
+    },
+    {
+      "code": "Crm.Tags.Limit",
+      "status": 422,
+      "description": "A record has the most tags it may have (50).",
+      "arguments": []
+    },
+    {
+      "code": "Crm.Profiles.Erased",
+      "status": 422,
+      "description": "The party was erased; its profile and tags are not written again.",
+      "arguments": []
+    },
+    {
+      "code": "Crm.Leads.Erased",
+      "status": 422,
+      "description": "The lead was erased on a data-protection request and cannot be merged.",
+      "arguments": []
+    },
+    {
+      "code": "Crm.Contacts.Erased",
+      "status": 422,
+      "description": "The contact (a lead or a person) was erased on a data-protection request, or the address belongs to one that was; another module asked for it by address or id.",
+      "arguments": []
+    }
+  ],
+  "operations": [
+    {
+      "operationId": "crmActivitiesList",
+      "method": "GET",
+      "path": "/api/v1/crm/activities",
+      "description": "The activities by time, newest first, or oldest first with sort=at; filter[kind], filter[owner], filter[state] (open or done, tasks only), filter[record] (a linked record: lead:<id>, person:<id>, company:<id>, opportunity:<id> or external:<module>:<entityType>:<entityId>); q searches the subject. My open tasks are filter[kind]=task, filter[state]=open and filter[owner]=<me> with includeTotal.",
+      "permission": "Crm.Activities.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Activity"
+    },
+    {
+      "operationId": "crmActivitiesCreate",
+      "method": "POST",
+      "path": "/api/v1/crm/activities",
+      "description": "Create a call, meeting, task or note linked to one to twenty records. A task needs dueAt; a meeting startsAt and a later endsAt and may have attendees; a call or note defaults occurredAt to now.",
+      "permission": "Crm.Activities.Create",
+      "tenancy": "tenantScoped",
+      "entity": "Activity"
+    },
+    {
+      "operationId": "crmActivitiesDelete",
+      "method": "DELETE",
+      "path": "/api/v1/crm/activities/{activityId}",
+      "description": "Delete an activity with its links and attendees. It needs Crm.Activities.Update, and then either Crm.Activities.Delete or being the owner of the task or note; a logged e-mail is never deleted this way.",
+      "permission": "Crm.Activities.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Activity"
+    },
+    {
+      "operationId": "crmActivitiesGet",
+      "method": "GET",
+      "path": "/api/v1/crm/activities/{activityId}",
+      "description": "One activity with its links and attendees.",
+      "permission": "Crm.Activities.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Activity"
+    },
+    {
+      "operationId": "crmActivitiesUpdate",
+      "method": "PATCH",
+      "path": "/api/v1/crm/activities/{activityId}",
+      "description": "Change an activity (JSON Merge Patch); its kind never changes, the links change through the links operation, and a logged e-mail is not changed by hand.",
+      "permission": "Crm.Activities.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Activity"
+    },
+    {
+      "operationId": "crmActivitiesSetDone",
+      "method": "POST",
+      "path": "/api/v1/crm/activities/{activityId}/actions/set-done",
+      "description": "Mark a task done (done=true, with who and when) or open it again (done=false); only a task can be done.",
+      "permission": "Crm.Activities.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Activity"
+    },
+    {
+      "operationId": "crmActivitiesSetLinks",
+      "method": "PUT",
+      "path": "/api/v1/crm/activities/{activityId}/links",
+      "description": "Replace the records an activity is linked to (one to twenty).",
+      "permission": "Crm.Activities.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Activity"
+    },
+    {
+      "operationId": "crmConsentList",
+      "method": "GET",
+      "path": "/api/v1/crm/consent",
+      "description": "The consent records of one address, newest first: the query parameter address is required.",
+      "permission": "Crm.Consent.Read",
+      "tenancy": "tenantScoped",
+      "entity": "ConsentRecord"
+    },
+    {
+      "operationId": "crmConsentRecord",
+      "method": "POST",
+      "path": "/api/v1/crm/consent",
+      "description": "Record that an address consented, or that another lawful basis applies, for a purpose (newsletter, product-updates, sales or any lower-case name) with the time and where it came from. A record is never edited: a withdrawal marks it and a new consent is a new record.",
+      "permission": "Crm.Consent.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "ConsentRecord"
+    },
+    {
+      "operationId": "crmConsentWithdraw",
+      "method": "POST",
+      "path": "/api/v1/crm/consent/actions/withdraw",
+      "description": "Withdraw what is in force for an address, for one purpose or (with no purpose) all of them.",
+      "permission": "Crm.Consent.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "ConsentRecord"
+    },
+    {
+      "operationId": "crmEmailTemplatesList",
+      "method": "GET",
+      "path": "/api/v1/crm/email-templates",
+      "description": "The e-mail templates by name and language (language filters one language, includeInactive=true adds the turned-off ones) and the fixed set of merge fields: lead.name, person.firstName, company.name, opportunity.name, owner.name.",
+      "permission": "Crm.Email.Send",
+      "tenancy": "tenantScoped",
+      "entity": "EmailTemplate"
+    },
+    {
+      "operationId": "crmEmailTemplatesCreate",
+      "method": "POST",
+      "path": "/api/v1/crm/email-templates",
+      "description": "Create a template with a name, a language, a subject and a body that may use the merge fields {{lead.name}}, {{person.firstName}}, {{company.name}}, {{opportunity.name}} and {{owner.name}}; any other field is refused. A name has one template per language.",
+      "permission": "Crm.Email.Templates.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "EmailTemplate"
+    },
+    {
+      "operationId": "crmEmailTemplatesGet",
+      "method": "GET",
+      "path": "/api/v1/crm/email-templates/{templateId}",
+      "description": "One template.",
+      "permission": "Crm.Email.Send",
+      "tenancy": "tenantScoped",
+      "entity": "EmailTemplate"
+    },
+    {
+      "operationId": "crmEmailTemplatesUpdate",
+      "method": "PATCH",
+      "path": "/api/v1/crm/email-templates/{templateId}",
+      "description": "Change a template (JSON Merge Patch) or turn it on or off with active.",
+      "permission": "Crm.Email.Templates.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "EmailTemplate"
+    },
+    {
+      "operationId": "crmEmailsSend",
+      "method": "POST",
+      "path": "/api/v1/crm/emails",
+      "description": "Write to one to twenty people or leads, from a template (the one in the recipient's language, then the tenant's default) or from a subject and body; each recipient gets a message of their own, queued through the mail module inside the same change (a rolled-back change sends nothing) and logged as an email activity on their record and on the opportunity, if named. The From address is the tenant's and Reply-To is the sending user's. A merge field with no value for a recipient refuses the request; nothing is tracked or rewritten. Needs the mail module (409 without it).",
+      "permission": "Crm.Email.Send",
+      "tenancy": "tenantScoped",
+      "entity": "EmailMessage"
+    },
+    {
+      "operationId": "crmEmailsGet",
+      "method": "GET",
+      "path": "/api/v1/crm/emails/{messageId}",
+      "description": "One logged message with its addresses, subject and body.",
+      "permission": "Crm.Email.Read",
+      "tenancy": "tenantScoped",
+      "entity": "EmailMessage"
+    },
+    {
+      "operationId": "crmLeadsList",
+      "method": "GET",
+      "path": "/api/v1/crm/leads",
+      "description": "The leads, newest first, or oldest first with sort=createdAt. Without filter[status] a converted or merged lead is left out; filter[status] names one status (converted and merged included) and lists exactly the leads in it. filter[owner] is a user id, or none for the unassigned ones; filter[source]; q searches name, e-mail and company name.",
+      "permission": "Crm.Leads.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsCreate",
+      "method": "POST",
+      "path": "/api/v1/crm/leads",
+      "description": "Create a lead: a name or an e-mail is required; with no source the lead gets other, or the first active source when the tenant turned other off. An address that an open lead already has is refused with 409 and the id of that lead.",
+      "permission": "Crm.Leads.Create",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsImport",
+      "method": "POST",
+      "path": "/api/v1/crm/leads/actions/import",
+      "description": "Import up to 1,000 rows after the check, with confirm true. Each row that is fine becomes a lead with the source import; duplicates and invalid rows are skipped. Without confirm true the answer is 400.",
+      "permission": "Crm.Leads.Import",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsImportCheck",
+      "method": "POST",
+      "path": "/api/v1/crm/leads/actions/import-check",
+      "description": "Check up to 1,000 rows of an import; nothing is written.",
+      "permission": "Crm.Leads.Import",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsGet",
+      "method": "GET",
+      "path": "/api/v1/crm/leads/{leadId}",
+      "description": "One lead.",
+      "permission": "Crm.Leads.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsUpdate",
+      "method": "PATCH",
+      "path": "/api/v1/crm/leads/{leadId}",
+      "description": "Change a lead (JSON Merge Patch); a converted or merged lead is final and is refused with 409.",
+      "permission": "Crm.Leads.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsConvert",
+      "method": "POST",
+      "path": "/api/v1/crm/leads/{leadId}/actions/convert",
+      "description": "Convert a lead: the person (an existing one by id or a new one made from the lead), optionally a company (existing or new; none for a private individual) with the membership of the person in it, and optionally an opportunity. The lead's activities move to the person and the lead becomes converted. Parties' own rules apply; a refusal names the existing record and the steps that finished before it stay, so repeating the call finishes the rest without creating anything twice. A converted or merged lead answers 409 Crm.Leads.Final. Needs Crm.Leads.Convert.",
+      "permission": "Crm.Leads.Convert",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsErase",
+      "method": "POST",
+      "path": "/api/v1/crm/leads/{leadId}/actions/erase",
+      "description": "Erase the personal data of a lead on a data-protection request, in place and for good: name, e-mail, phone, company name and note are replaced or cleared, the address is free for a new lead, the lead's address is removed from every logged message (a message nobody else is on loses subject, stored body and attachment names), the data of its signals and its consent and suppression rows are removed, and crm.lead.erased is published. Ids stay. A repeat answers 204 and changes nothing. Needs Crm.Erase.",
+      "permission": "Crm.Erase",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsMerge",
+      "method": "POST",
+      "path": "/api/v1/crm/leads/{leadId}/actions/merge",
+      "description": "Merge another lead (otherLeadId) into this one, which survives and keeps its own facts. Neither may be converted or merged (409 Crm.Leads.Final) or erased (422 Crm.Leads.Erased). The survivor gains the other's activities, signals, score entries and tags; a score entry for a rule and trigger the survivor already has, and a tag it already has, is dropped. The other lead becomes merged and points at the survivor (mergedIntoId). Audited, publishes crm.lead.merged, and cannot be undone. The merged lead keeps its own facts until it is erased with the erase operation, which works on a merged lead. Needs Crm.Leads.Merge.",
+      "permission": "Crm.Leads.Merge",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsSetStatus",
+      "method": "POST",
+      "path": "/api/v1/crm/leads/{leadId}/actions/set-status",
+      "description": "Move a lead between new, working, nurture, qualified and disqualified; disqualified needs a reason from the tenant's list and goes back to working only.",
+      "permission": "Crm.Leads.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsHistory",
+      "method": "GET",
+      "path": "/api/v1/crm/leads/{leadId}/history",
+      "description": "The status changes of a lead, oldest first.",
+      "permission": "Crm.Leads.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmLeadsScore",
+      "method": "GET",
+      "path": "/api/v1/crm/leads/{leadId}/score",
+      "description": "The score of a lead and the entries that make it up: the rule and trigger of each, so the question why a lead has this score has an answer.",
+      "permission": "Crm.Leads.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmMailReviewList",
+      "method": "GET",
+      "path": "/api/v1/crm/mail/review",
+      "description": "The inbound messages that matched no lead or person and wait for review, newest first (only the default sort is supported). Matching a person by address is best-effort: it uses the Parties text search, so a person may be missed until Parties offers an exact lookup by address, and such a message waits here. Unreviewed messages are erased after Crm.Mail.UnmatchedRetentionDays days (default 30).",
+      "permission": "Crm.Email.Read",
+      "tenancy": "tenantScoped",
+      "entity": "EmailMessage"
+    },
+    {
+      "operationId": "crmMailReviewIgnore",
+      "method": "POST",
+      "path": "/api/v1/crm/mail/review/{messageId}/actions/ignore",
+      "description": "Ignore a waiting message; it is erased with the others after the retention. Needs Crm.Activities.Update. Answers 409 Crm.Email.NotPending for a message that is not waiting and 404 for one that was erased.",
+      "permission": "Crm.Activities.Update",
+      "tenancy": "tenantScoped",
+      "entity": "EmailMessage"
+    },
+    {
+      "operationId": "crmMailReviewLink",
+      "method": "POST",
+      "path": "/api/v1/crm/mail/review/{messageId}/actions/link",
+      "description": "Link a waiting message to one to twenty records; it becomes an email activity on each. Needs Crm.Activities.Create. Answers 409 Crm.Email.NotPending for a message that is not waiting (already linked, matched or ignored) and 404 for one that was erased.",
+      "permission": "Crm.Activities.Create",
+      "tenancy": "tenantScoped",
+      "entity": "EmailMessage"
+    },
+    {
+      "operationId": "crmMailThreadsGet",
+      "method": "GET",
+      "path": "/api/v1/crm/mail/threads/{threadId}",
+      "description": "The messages of one thread (grouped by their In-Reply-To and References headers), oldest first.",
+      "permission": "Crm.Email.Read",
+      "tenancy": "tenantScoped",
+      "entity": "EmailMessage"
+    },
+    {
+      "operationId": "crmMailboxesList",
+      "method": "GET",
+      "path": "/api/v1/crm/mailboxes",
+      "description": "The registered mailboxes by name, with their status. The password is never shown.",
+      "permission": "Crm.Mailboxes.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Mailbox"
+    },
+    {
+      "operationId": "crmMailboxesCreate",
+      "method": "POST",
+      "path": "/api/v1/crm/mailboxes",
+      "description": "Register a mailbox; the password is stored as a secret and never returned.",
+      "permission": "Crm.Mailboxes.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Mailbox"
+    },
+    {
+      "operationId": "crmMailboxesRemove",
+      "method": "DELETE",
+      "path": "/api/v1/crm/mailboxes/{mailboxId}",
+      "description": "Remove a mailbox with the messages that were read from it, their addresses, their email activities on the records and the threads that are left empty; audited. A repeat after an interruption goes on where it stopped.",
+      "permission": "Crm.Mailboxes.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Mailbox"
+    },
+    {
+      "operationId": "crmMailboxesGet",
+      "method": "GET",
+      "path": "/api/v1/crm/mailboxes/{mailboxId}",
+      "description": "One mailbox, with its status, its folders and when it was last read. The password is never shown.",
+      "permission": "Crm.Mailboxes.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Mailbox"
+    },
+    {
+      "operationId": "crmMailboxesUpdate",
+      "method": "PATCH",
+      "path": "/api/v1/crm/mailboxes/{mailboxId}",
+      "description": "Change a mailbox (a property that is left out stays): folders is the whole new list; active=true turns a failed or paused mailbox on again and active=false pauses it. A new host, port, user name or password takes the folders' positions away, so reading starts again from the end of each folder.",
+      "permission": "Crm.Mailboxes.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Mailbox"
+    },
+    {
+      "operationId": "crmOpportunitiesList",
+      "method": "GET",
+      "path": "/api/v1/crm/opportunities",
+      "description": "The opportunities, newest first, or oldest first with sort=createdAt; filter[pipeline], filter[stage], filter[state] (open, won or lost), filter[owner], filter[company], filter[person], filter[flagged]=true (open and without a next step to come, A4); q searches the name. Each item shows nextStepAt (the earliest open task not yet due or meeting not started) and flagged, only to a caller with Crm.Activities.Read (otherwise both are null and filter[flagged] is refused). A task always has a due date, so every open step has a date; a closed opportunity shows no nextStepAt and is not flagged. Reading the next steps is one more query per page for a caller with Crm.Activities.Read.",
+      "permission": "Crm.Opportunities.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmOpportunitiesCreate",
+      "method": "POST",
+      "path": "/api/v1/crm/opportunities",
+      "description": "Create an opportunity for a company and/or a person (active records of Parties). Without a pipeline and stage it starts in the first open stage of the first active pipeline; a value needs a currency.",
+      "permission": "Crm.Opportunities.Create",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmOpportunitiesGet",
+      "method": "GET",
+      "path": "/api/v1/crm/opportunities/{opportunityId}",
+      "description": "One opportunity with its further contacts and related documents.",
+      "permission": "Crm.Opportunities.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmOpportunitiesUpdate",
+      "method": "PATCH",
+      "path": "/api/v1/crm/opportunities/{opportunityId}",
+      "description": "Change an opportunity (JSON Merge Patch); the probability changes only while it is open.",
+      "permission": "Crm.Opportunities.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmOpportunitiesErase",
+      "method": "POST",
+      "path": "/api/v1/crm/opportunities/{opportunityId}/actions/erase",
+      "description": "Erase the personal data of an opportunity on a data-protection request, in place and for good: the name is replaced, contacts and related-document titles are removed, the bodies of the activities linked only to it are removed and so is its logged mail; stage, value, dates and history stay. A repeat answers 204 and changes nothing. Needs Crm.Erase.",
+      "permission": "Crm.Erase",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmOpportunitiesSetStage",
+      "method": "POST",
+      "path": "/api/v1/crm/opportunities/{opportunityId}/actions/set-stage",
+      "description": "Move an opportunity to another stage of its pipeline. A lost stage needs a lostReason; a won stage sets the close time; leaving a won or lost stage needs Crm.Opportunities.Reopen and clears the close time and the reason.",
+      "permission": "Crm.Opportunities.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmOpportunitiesSetContacts",
+      "method": "PUT",
+      "path": "/api/v1/crm/opportunities/{opportunityId}/contacts",
+      "description": "Replace the further contacts (active Parties people, at most 20).",
+      "permission": "Crm.Opportunities.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmOpportunitiesSetDocuments",
+      "method": "PUT",
+      "path": "/api/v1/crm/opportunities/{opportunityId}/documents",
+      "description": "Replace the related documents of other modules (module, entity type, entity id and a title; at most 20).",
+      "permission": "Crm.Opportunities.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmOpportunitiesHistory",
+      "method": "GET",
+      "path": "/api/v1/crm/opportunities/{opportunityId}/history",
+      "description": "The stage changes of an opportunity, oldest first, each with the value at that time.",
+      "permission": "Crm.Opportunities.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmOptionsUpdate",
+      "method": "PATCH",
+      "path": "/api/v1/crm/option-values/{optionId}",
+      "description": "Change the names, the position or the active flag of a value; a value in use is deactivated, never removed.",
+      "permission": "Crm.Options.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Option"
+    },
+    {
+      "operationId": "crmOptionsList",
+      "method": "GET",
+      "path": "/api/v1/crm/options/{kind}",
+      "description": "The values of one list (lifecycle-stage, lead-source, disqualify-reason, lost-reason, signal-kind): the active ones, or every one with includeInactive=true.",
+      "tenancy": "tenantScoped",
+      "entity": "Option"
+    },
+    {
+      "operationId": "crmOptionsCreate",
+      "method": "POST",
+      "path": "/api/v1/crm/options/{kind}",
+      "description": "Add a value to a list; the code is unique within the list.",
+      "permission": "Crm.Options.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Option"
+    },
+    {
+      "operationId": "crmPipelineStagesUpdate",
+      "method": "PATCH",
+      "path": "/api/v1/crm/pipeline-stages/{stageId}",
+      "description": "Rename a stage or change its probability, kind or position; the kind cannot change while opportunities are in the stage, and a pipeline keeps a stage of each kind.",
+      "permission": "Crm.Pipelines.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Pipeline"
+    },
+    {
+      "operationId": "crmPipelinesList",
+      "method": "GET",
+      "path": "/api/v1/crm/pipelines",
+      "description": "The pipelines with their stages: the active ones, or every one with includeInactive=true. A tenant starts with the pipeline sales.",
+      "permission": "Crm.Opportunities.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Pipeline"
+    },
+    {
+      "operationId": "crmPipelinesCreate",
+      "method": "POST",
+      "path": "/api/v1/crm/pipelines",
+      "description": "Create a pipeline with its stages in order; it needs at least one open, one won and one lost stage. The name sales belongs to the pipeline every tenant starts with, so a pipeline of that name is refused with 409 (also as the very first call).",
+      "permission": "Crm.Pipelines.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Pipeline"
+    },
+    {
+      "operationId": "crmPipelinesUpdate",
+      "method": "PATCH",
+      "path": "/api/v1/crm/pipelines/{pipelineId}",
+      "description": "Rename a pipeline or turn it on or off; a pipeline is never deleted.",
+      "permission": "Crm.Pipelines.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Pipeline"
+    },
+    {
+      "operationId": "crmPipelineStagesCreate",
+      "method": "POST",
+      "path": "/api/v1/crm/pipelines/{pipelineId}/stages",
+      "description": "Add a stage at the end of a pipeline.",
+      "permission": "Crm.Pipelines.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Pipeline"
+    },
+    {
+      "operationId": "crmProfilesGet",
+      "method": "GET",
+      "path": "/api/v1/crm/profiles/{partyKind}/{partyId}",
+      "description": "The CRM's profile of a Parties person or company (partyKind person or company): owner, lifecycle stage, tags and the score with the entries that make it up. A party with no profile shows the empty defaults (no version).",
+      "permission": "Crm.Profiles.Read",
+      "tenancy": "tenantScoped",
+      "entity": "CrmProfile"
+    },
+    {
+      "operationId": "crmProfilesSetOwner",
+      "method": "POST",
+      "path": "/api/v1/crm/profiles/{partyKind}/{partyId}/actions/set-owner",
+      "description": "Set the owner (an active user; ownerId null clears it); creates the profile on first use. Once the profile exists the change needs its version in If-Match. A change publishes crm.profile.owner-changed.",
+      "permission": "Crm.Profiles.Update",
+      "tenancy": "tenantScoped",
+      "entity": "CrmProfile"
+    },
+    {
+      "operationId": "crmProfilesSetStage",
+      "method": "POST",
+      "path": "/api/v1/crm/profiles/{partyKind}/{partyId}/actions/set-stage",
+      "description": "Move the lifecycle stage to a code of the tenant's active list; creates the profile on first use. Every change is kept (see stage-changes) and publishes crm.profile.stage-changed; the same stage changes nothing. Once the profile exists the change needs its version in If-Match.",
+      "permission": "Crm.Profiles.Update",
+      "tenancy": "tenantScoped",
+      "entity": "CrmProfile"
+    },
+    {
+      "operationId": "crmProfilesStageChanges",
+      "method": "GET",
+      "path": "/api/v1/crm/profiles/{partyKind}/{partyId}/stage-changes",
+      "description": "The lifecycle stage changes of a party, oldest first, with the user, or the rule and signal, that caused each.",
+      "permission": "Crm.Profiles.Read",
+      "tenancy": "tenantScoped",
+      "entity": "CrmProfile"
+    },
+    {
+      "operationId": "crmReportsActivity",
+      "method": "GET",
+      "path": "/api/v1/crm/reports/activity",
+      "description": "Activity (Q5): activities done in the range per owner and kind, and the open tasks overdue now per owner. Takes from, to, ownerId.",
+      "permission": "Crm.Reports.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Activity"
+    },
+    {
+      "operationId": "crmReportsConversionBySource",
+      "method": "GET",
+      "path": "/api/v1/crm/reports/conversion-by-source",
+      "description": "Conversion by source (Q3): per lead source, the leads created in the range (erased and merged leads are not counted), how many became qualified, how many were converted and how many of those have a won opportunity. Takes from, to, ownerId, source.",
+      "permission": "Crm.Reports.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Lead"
+    },
+    {
+      "operationId": "crmReportsLifecycleFunnel",
+      "method": "GET",
+      "path": "/api/v1/crm/reports/lifecycle-funnel",
+      "description": "Lifecycle funnel (Q7): the profiles that entered each lifecycle stage in the range and the median days between consecutive stages. Takes from, to, ownerId.",
+      "permission": "Crm.Reports.Read",
+      "tenancy": "tenantScoped",
+      "entity": "CrmProfile"
+    },
+    {
+      "operationId": "crmReportsPipeline",
+      "method": "GET",
+      "path": "/api/v1/crm/reports/pipeline",
+      "description": "Pipeline (Q2): the open opportunities per stage as of the end of the range (created by then, not closed before it, not erased). Per stage: count (all open deals), unvalued (those without a value) and, per currency, the number, value and probability-weighted value of the valued ones. Takes from, to, ownerId, pipelineId, source.",
+      "permission": "Crm.Reports.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmReportsSales",
+      "method": "GET",
+      "path": "/api/v1/crm/reports/sales",
+      "description": "Sales (Q4): the opportunities closed in the range (not erased) by stage kind: win rate (won over won plus lost), open deals as of the range end, and per currency the won count, average won value (null when no won deal has a value), cycle days (average, median) and velocity. Deals without a currency form one group with a null currency. Takes from, to, ownerId, pipelineId, source.",
+      "permission": "Crm.Reports.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmReportsStaleDeals",
+      "method": "GET",
+      "path": "/api/v1/crm/reports/stale-deals",
+      "description": "Stale deals (Q6), as of now: open opportunities (not erased) with no next step or with no activity for Crm.Stale.Days days (default 14), oldest created first, at most 500 (truncated says when there were more). Takes ownerId, pipelineId, source; there is no range.",
+      "permission": "Crm.Reports.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Opportunity"
+    },
+    {
+      "operationId": "crmRulesList",
+      "method": "GET",
+      "path": "/api/v1/crm/rules",
+      "description": "The tenant's rules in the order they are evaluated.",
+      "permission": "Crm.Rules.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Rule"
+    },
+    {
+      "operationId": "crmRulesCreate",
+      "method": "POST",
+      "path": "/api/v1/crm/rules",
+      "description": "Create a rule: kind score, assign or stage (nurture follows with consent), a name, an order, a condition {trigger: leadCreated|statusChanged|signal, signalKind?, toStatus?, field? with one of equals, in, hasValue} and an action by kind: score {points, decayDays?}, assign {mode: fixed|roundRobin|byField, userId|role|field+map}, stage {toStatus, allowBackward?}. A rule fires at most once per target and trigger; the actions of rules trigger further rules to a depth of three.",
+      "permission": "Crm.Rules.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Rule"
+    },
+    {
+      "operationId": "crmRulesGet",
+      "method": "GET",
+      "path": "/api/v1/crm/rules/{ruleId}",
+      "description": "One rule; disabledReason says why the module switched a rule off when it could not be evaluated.",
+      "permission": "Crm.Rules.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Rule"
+    },
+    {
+      "operationId": "crmRulesUpdate",
+      "method": "PATCH",
+      "path": "/api/v1/crm/rules/{ruleId}",
+      "description": "Change a rule or switch it on or off (every property is optional; the kind never changes). Switching on clears disabledReason.",
+      "permission": "Crm.Rules.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Rule"
+    },
+    {
+      "operationId": "crmSignalsList",
+      "method": "GET",
+      "path": "/api/v1/crm/signals",
+      "description": "The signals by the time they happened, newest first; filter[kind] and filter[record] (lead:<id>, person:<id> or company:<id>).",
+      "permission": "Crm.Signals.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Signal"
+    },
+    {
+      "operationId": "crmSignalsRecord",
+      "method": "POST",
+      "path": "/api/v1/crm/signals",
+      "description": "Record a fact about a lead, a person, a company or an e-mail address: a kind from the tenant's list, an externalId (unique per kind: a repeat answers 200 with the signal recorded first and writes nothing), when it happened and a small data object (up to 4 KiB; keep personal data out of it). An address is attached to the open lead or the person that has it, or creates a lead with source product when Crm.Signals.CreateLeadForUnknown is on (default) and is refused with 422 Crm.Signals.UnknownSubject when it is off. A signal about a converted lead is recorded for the person it became. Needs Crm.Signals.Record; an agent or a service principal may hold it.",
+      "permission": "Crm.Signals.Record",
+      "tenancy": "tenantScoped",
+      "entity": "Signal"
+    },
+    {
+      "operationId": "crmSignalsGet",
+      "method": "GET",
+      "path": "/api/v1/crm/signals/{signalId}",
+      "description": "One signal.",
+      "permission": "Crm.Signals.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Signal"
+    },
+    {
+      "operationId": "crmSuppressionsList",
+      "method": "GET",
+      "path": "/api/v1/crm/suppressions",
+      "description": "The addresses that must not receive messages that are not one-to-one, newest first; filter[address] looks one up (the composer uses it to warn before a one-to-one message).",
+      "permission": "Crm.Consent.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Suppression"
+    },
+    {
+      "operationId": "crmSuppressionsAdd",
+      "method": "POST",
+      "path": "/api/v1/crm/suppressions",
+      "description": "Add an address to the suppression list with a reason (unsubscribed, bounced, complained or manual); audited. An address that is there already answers 200 with its first entry.",
+      "permission": "Crm.Email.Send",
+      "tenancy": "tenantScoped",
+      "entity": "Suppression"
+    },
+    {
+      "operationId": "crmSuppressionsRemove",
+      "method": "DELETE",
+      "path": "/api/v1/crm/suppressions/{suppressionId}",
+      "description": "Remove an address from the suppression list; needs Crm.Consent.Manage; audited.",
+      "permission": "Crm.Consent.Manage",
+      "tenancy": "tenantScoped",
+      "entity": "Suppression"
+    },
+    {
+      "operationId": "crmTagsList",
+      "method": "GET",
+      "path": "/api/v1/crm/tags",
+      "description": "The tag labels of the tenant with how many records carry each, most used first, at most 500.",
+      "permission": "Crm.Profiles.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Tag"
+    },
+    {
+      "operationId": "crmTagsRemove",
+      "method": "DELETE",
+      "path": "/api/v1/crm/tags/{recordKind}/{recordId}",
+      "description": "Remove the tag named by the label query parameter; one the record does not have changes nothing.",
+      "permission": "Crm.Profiles.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Tag"
+    },
+    {
+      "operationId": "crmTagsGet",
+      "method": "GET",
+      "path": "/api/v1/crm/tags/{recordKind}/{recordId}",
+      "description": "The tags of a lead, opportunity, person or company (recordKind lead, opportunity, person or company).",
+      "permission": "Crm.Profiles.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Tag"
+    },
+    {
+      "operationId": "crmTagsAdd",
+      "method": "POST",
+      "path": "/api/v1/crm/tags/{recordKind}/{recordId}",
+      "description": "Add a tag (up to 50 characters; up to 50 tags per record, else 422 Crm.Tags.Limit). Matching ignores case and accents; a tag the record has already changes nothing.",
+      "permission": "Crm.Profiles.Update",
+      "tenancy": "tenantScoped",
+      "entity": "Tag"
+    },
+    {
+      "operationId": "crmTimelineList",
+      "method": "GET",
+      "path": "/api/v1/crm/timeline",
+      "description": "The timeline of one record, newest first: its activities, and for a lead its status changes and for an opportunity its stage changes (logged e-mail, signals, lifecycle changes and conversions join the timeline with the steps that build them). filter[record] is required (lead:<id>, person:<id>, company:<id>, opportunity:<id> or external:<module>:<entityType>:<entityId>).",
+      "permission": "Crm.Activities.Read",
+      "tenancy": "tenantScoped",
+      "entity": "Activity"
+    }
+  ],
+  "localization": {
+    "defaultCulture": "en",
+    "resources": [
+      "i18n/en.json",
+      "i18n/cs.json"
+    ]
+  }
+}
